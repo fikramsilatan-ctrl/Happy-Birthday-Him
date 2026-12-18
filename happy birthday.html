@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Him 🎂</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #fff;
+  }
+  .container {
+    text-align: center;
+    padding: 40px 25px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    max-width: 500px;
+    z-index: 2;
+    animation: fadeIn 1.5s ease;
+  }
+  h1 {
+    font-size: 2.2rem;
+    background: linear-gradient(90deg, #ff6b9d, #ffd93d, #6bcbff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+    animation: pulse 2s infinite;
+  }
+  p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #e0e0e0;
+    margin-bottom: 15px;
+  }
+  .emoji { font-size: 3rem; animation: bounce 1.5s infinite; }
+  .btn {
+    margin-top: 25px;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(90deg, #ff6b9d, #ffd93d);
+    color: #1a1a2e;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .btn:hover { transform: scale(1.1); }
+  .hidden { display: none; }
+  .message {
+    margin-top: 20px;
+    font-size: 1.1rem;
+    color: #ffd93d;
+    animation: fadeIn 2s ease;
+  }
+  /* Confetti */
+  .confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    z-index: 1;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    to { transform: translateY(100vh) rotate(720deg); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="emoji">🎂🎉</div>
+  <h1>Happy Birthday, Him!</h1>
+  <p>Selamat ulang tahun untuk seseorang yang paling spesial. 🤍</p>
+  <p>Semoga di usia barumu ini, semua impianmu terwujud, kesehatan selalu menyertai, dan kebahagiaan tak pernah lepas dari harimu.</p>
+  <p>Terima kasih sudah menjadi dirimu — yang baik, kuat, dan luar biasa. ✨</p>
+
+  <button class="btn" onclick="showMessage()">Klik Aku 💌</button>
+
+  <div id="secret" class="hidden">
+    <p class="message">💖 "Semoga panjang umur, sehat selalu, dan bahagia dunia akhirat. Aku selalu ada buat kamu." 💖</p>
+  </div>
+</div>
+
+<script>
+  // Confetti
+  const colors = ['#ff6b9d', '#ffd93d', '#6bcbff', '#a66bff', '#6bffb8'];
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDuration = (Math.random() * 3 + 2) + 's';
+    c.style.animationDelay = Math.random() * 3 + 's';
+    c.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+    document.body.appendChild(c);
+  }
+
+  function showMessage() {
+    document.getElementById('secret').classList.remove('hidden');
+  }
+</script>
+</body>
+</html>
